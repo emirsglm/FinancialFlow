@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinancialFlow — MVP</title>
+    <!-- Tailwind via CDN for MVP -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <div class="max-w-4xl mx-auto p-6">
+      <h1 class="text-2xl font-semibold mb-4">FinancialFlow — MVP</h1>
+      <section class="mb-4 bg-white p-4 rounded shadow">
+        <div class="grid grid-cols-3 gap-4">
+          <div class="p-3 bg-gray-50 rounded">
+            <div class="text-sm text-gray-500">Actual Cash</div>
+            <div id="actual" class="text-xl font-semibold">--</div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded">
+            <div class="text-sm text-gray-500">End-of-Month Projection</div>
+            <div id="projected" class="text-xl font-semibold">--</div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded">
+            <div class="text-sm text-gray-500">Target Variance</div>
+            <div id="variance" class="text-xl font-semibold">--</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-6 bg-white p-4 rounded shadow">
+        <h2 class="font-medium mb-2">Add transaction</h2>
+        <form id="tx-form" class="grid grid-cols-2 gap-2">
+          <input id="transaction_date" placeholder="YYYY-MM-DD" class="p-2 border rounded" />
+          <select id="type" class="p-2 border rounded">
+            <option value="Expense">Expense</option>
+            <option value="Income">Income</option>
+          </select>
+          <input id="description" placeholder="Description" class="p-2 border rounded col-span-2" />
+          <input id="location" placeholder="Location" class="p-2 border rounded" />
+          <input id="method" placeholder="Method (Cash/Card)" class="p-2 border rounded" />
+          <input id="amount" placeholder="Amount (cents)" class="p-2 border rounded" />
+          <label class="flex items-center gap-2"><input id="completed" type="checkbox" /> Completed</label>
+          <div class="text-right">
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Add</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="bg-white p-4 rounded shadow">
+        <h2 class="font-medium mb-2">Transactions</h2>
+        <div id="summary" class="mb-4 text-sm text-gray-600"></div>
+        <div class="mb-4">
+          <form id="filter-form" class="flex gap-2 items-center">
+            <label class="text-sm text-gray-600">Month:</label>
+            <input id="filter-month" type="month" class="p-2 border rounded" />
+            <button id="filter-apply" class="px-3 py-1 bg-blue-600 text-white rounded">Apply</button>
+            <button id="filter-clear" class="px-3 py-1 bg-gray-200 text-gray-700 rounded">Clear</button>
+          </form>
+        </div>
+        <table id="tx-table" class="w-full text-left border-collapse">
+          <thead>
+            <tr class="text-xs text-gray-500 border-b">
+              <th class="py-2">Date</th>
+              <th class="py-2">Desc</th>
+              <th class="py-2">Type</th>
+              <th class="py-2">Amount (c)</th>
+              <th class="py-2">Method</th>
+              <th class="py-2">Completed</th>
+              <th class="py-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tx-body"></tbody>
+        </table>
+      </section>
+
+      <section class="mt-6 bg-white p-4 rounded shadow">
+        <h2 class="font-medium mb-2">Targets</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <form id="target-form" class="flex gap-2 items-center">
+            <input id="target-date" type="month" class="p-2 border rounded" />
+            <input id="target-amount" placeholder="Target (cents)" class="p-2 border rounded" />
+            <button type="submit" class="px-3 py-1 bg-green-600 text-white rounded">Save</button>
+          </form>
+          <div>
+            <div class="text-sm text-gray-600">Existing Targets</div>
+            <ul id="targets-list" class="mt-2 space-y-1"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
